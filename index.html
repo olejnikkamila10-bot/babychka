@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Поздравление от бабушки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" type="image/png" href="/photos/favicon.webp" />
+    <link rel="apple-touch-icon" href="/photos/favicon.webp" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg-top: #fbf6f0;
+            --bg-mid: #f3e8dd;
+            --bg-bot: #ead9ca;
+            --ink: #3c2a21;
+            --ink-soft: #7d6456;
+            --gold: #c9956b;
+            --rose: #b97565;
+            --rose-deep: #9c5b4d;
+            --card-bg: rgba(255, 251, 246, 0.78);
+            --card-border: rgba(201, 149, 107, 0.34);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+            color: var(--ink);
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        /* Тёплые мягкие световые пятна на фоне */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 15% 18%, rgba(244, 206, 178, 0.55) 0%, transparent 48%),
+                radial-gradient(circle at 86% 80%, rgba(226, 179, 165, 0.45) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 252, 247, 0.5) 0%, transparent 65%);
+        }
+
+        /* Деликатная бумажная текстура */
+        .paper-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Поток коллажей сверху вниз */
+        .collage-viewport {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .collage-track {
+            width: 100%;
+            max-width: 540px;
+            display: flex;
+            flex-direction: column;
+            will-change: transform;
+            animation: driftDown var(--drift-duration, 38s) linear infinite;
+        }
+
+        .collage-set {
+            display: flex;
+            flex-direction: column;
+            gap: 34px;
+            padding: 17px 6px;
+        }
+
+        @keyframes driftDown {
+            from {
+                transform: translate3d(0, -50%, 0);
+            }
+
+            to {
+                transform: translate3d(0, 0%, 0);
+            }
+        }
+
+        /* Один коллаж из 3 нахлёстнутых фото */
+        .collage-cluster {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 8px 0;
+        }
+
+        .polaroid {
+            position: relative;
+            width: 38.5%;
+            flex-shrink: 0;
+            background: #fffdfb;
+            padding: 6px 6px 20px 6px;
+            border-radius: 4px;
+            box-shadow:
+                0 12px 28px rgba(72, 46, 30, 0.16),
+                0 3px 8px rgba(72, 46, 30, 0.08);
+            margin: 0 -4.8%;
+        }
+
+        .polaroid img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+            filter: sepia(0.06) contrast(1.02) saturate(1.03);
+        }
+
+        /* Полупрозрачный бумажный скотч на центральной фотке коллажа */
+        .polaroid.has-tape::before {
+            content: "";
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            width: 44px;
+            height: 15px;
+            background: rgba(236, 219, 196, 0.72);
+            border-left: 1px dashed rgba(180, 150, 120, 0.35);
+            border-right: 1px dashed rgba(180, 150, 120, 0.35);
+            transform: translateX(-50%) rotate(var(--tape-rot, -3deg));
+            box-shadow: 0 1px 3px rgba(60, 42, 33, 0.08);
+            z-index: 4;
+        }
+
+        /* Варианты композиции троек, чтобы коллажи выглядели живыми и разными */
+        .layout-0 .p-1 {
+            transform: rotate(-7deg) translateY(8px);
+            z-index: 1;
+        }
+
+        .layout-0 .p-2 {
+            transform: rotate(1.5deg) translateY(-10px) scale(1.05);
+            z-index: 3;
+        }
+
+        .layout-0 .p-3 {
+            transform: rotate(8deg) translateY(10px);
+            z-index: 2;
+        }
+
+        .layout-1 .p-1 {
+            transform: rotate(-5deg) translateY(-10px) scale(1.03);
+            z-index: 2;
+        }
+
+        .layout-1 .p-2 {
+            transform: rotate(-2deg) translateY(12px) scale(1.04);
+            z-index: 3;
+        }
+
+        .layout-1 .p-3 {
+            transform: rotate(6.5deg) translateY(-6px);
+            z-index: 1;
+        }
+
+        .layout-2 .p-1 {
+            transform: rotate(-8.5deg) translateY(4px);
+            z-index: 1;
+        }
+
+        .layout-2 .p-2 {
+            transform: rotate(3.5deg) translateY(-4px) scale(1.05);
+            z-index: 2;
+        }
+
+        .layout-2 .p-3 {
+            transform: rotate(5deg) translateY(12px) scale(1.03);
+            z-index: 3;
+        }
+
+        /* Мягкое осветление по краям экрана */
+        .soft-veil {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(180deg,
+                    rgba(251, 246, 240, 0.58) 0%,
+                    rgba(251, 246, 240, 0.08) 22%,
+                    rgba(251, 246, 240, 0.08) 76%,
+                    rgba(234, 217, 202, 0.62) 100%);
+        }
+
+        /* Золотые парящие пылинки */
+        #particlesCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Контейнер карточки плеера */
+        .stage {
+            position: relative;
+            z-index: 3;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+            transition: align-items 0.4s ease;
+        }
+
+        body.collapsed .stage {
+            align-items: flex-end;
+        }
+
+        /* Карточка плеера из «матового шёлкового стекла» */
+        .player-card {
+            position: relative;
+            width: 100%;
+            max-width: 356px;
+            padding: 28px 24px 24px;
+            border-radius: 32px;
+            background: var(--card-bg);
+            backdrop-filter: blur(22px) saturate(1.25);
+            -webkit-backdrop-filter: blur(22px) saturate(1.25);
+            border: 1px solid var(--card-border);
+            box-shadow:
+                0 24px 54px rgba(72, 46, 30, 0.16),
+                0 4px 14px rgba(72, 46, 30, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            text-align: center;
+            transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Кнопка свернуть/развернуть */
+        .collapse-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 149, 107, 0.25);
+            background: rgba(255, 255, 255, 0.55);
+            color: var(--ink-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, background 0.2s ease;
+        }
+
+        .collapse-btn:hover {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        body.collapsed .collapse-btn svg {
+            transform: rotate(180deg);
+        }
+
+        /* Декоративная бирка сверху */
+        .eyebrow {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 16px;
+        }
+
+        /* Аватарка бабушки с живыми кольцами под голос */
+        .avatar-wrap {
+            position: relative;
+            width: 118px;
+            height: 118px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s ease;
+        }
+
+        .voice-aura {
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 149, 107, 0.48) 0%, rgba(185, 117, 101, 0.16) 48%, transparent 72%);
+            transform: scale(1);
+            opacity: 0.45;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        .voice-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(201, 149, 107, 0.55);
+            pointer-events: none;
+            transform: scale(1);
+            opacity: 0.35;
+            will-change: transform, opacity;
+        }
+
+        .voice-ring.ring-2 {
+            inset: -12px;
+            border-style: dashed;
+            border-color: rgba(185, 117, 101, 0.35);
+            animation: spinSlow 24s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .avatar-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(145deg, #fffdf9, #e7cbb3);
+            box-shadow: 0 10px 24px rgba(84, 52, 34, 0.18);
+            z-index: 2;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 29px;
+            font-weight: 600;
+            line-height: 1.12;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 18px;
+            color: var(--ink-soft);
+            margin-bottom: 18px;
+        }
+
+        /* Плавный волновой эквалайзер */
+        .bars {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3.5px;
+            height: 36px;
+            margin-bottom: 16px;
+        }
+
+        .bar {
+            width: 3.5px;
+            height: 5px;
+            border-radius: 99px;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--rose) 100%);
+            opacity: 0.85;
+            transition: height 0.08s ease-out;
+        }
+
+        /* Полоса перемотки с «шариком» */
+        .scrubber-wrap {
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        .scrubber {
+            position: relative;
+            width: 100%;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .scrubber-track {
+            position: relative;
+            width: 100%;
+            height: 5px;
+            border-radius: 99px;
+            background: rgba(125, 100, 86, 0.18);
+        }
+
+        .scrubber-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--gold), var(--rose));
+        }
+
+        .scrubber-thumb {
+            position: absolute;
+            top: 50%;
+            left: 0%;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fffdf9;
+            border: 3px solid var(--rose);
+            box-shadow: 0 2px 8px rgba(156, 91, 77, 0.42), 0 0 0 4px rgba(201, 149, 107, 0.18);
+            transform: translate(-50%, -50%) scale(1);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            pointer-events: none;
+        }
+
+        .scrubber.dragging .scrubber-thumb {
+            transform: translate(-50%, -50%) scale(1.26);
+            box-shadow: 0 3px 12px rgba(156, 91, 77, 0.5), 0 0 0 7px rgba(201, 149, 107, 0.25);
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--ink-soft);
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Главная кнопка воспроизведения */
+        .btn-play {
+            width: 100%;
+            padding: 15px 22px;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #d39c73 0%, #b97565 100%);
+            color: #fffaf5;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(185, 117, 101, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .btn-play:active {
+            transform: scale(0.97);
+            box-shadow: 0 5px 14px rgba(185, 117, 101, 0.28);
+        }
+
+        /* Свёрнутое состояние (мини-плеер внизу, чтобы смотреть фото) */
+        body.collapsed .player-card {
+            padding: 14px 18px 16px;
+            border-radius: 26px;
+            max-width: 380px;
+        }
+
+        body.collapsed .eyebrow,
+        body.collapsed .subtitle,
+        body.collapsed .bars {
+            display: none;
+        }
+
+        body.collapsed .header-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            padding-right: 36px;
+            margin-bottom: 8px;
+        }
+
+        body.collapsed .avatar-wrap {
+            width: 48px;
+            height: 48px;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        body.collapsed .voice-ring.ring-2 {
+            display: none;
+        }
+
+        body.collapsed h1 {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        body.collapsed .scrubber-wrap {
+            margin-bottom: 10px;
+        }
+
+        body.collapsed .btn-play {
+            padding: 11px 18px;
+            font-size: 13.5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <!-- Поток фото-коллажей по 3 снимка -->
+    <div class="collage-viewport">
+        <div class="collage-track" id="collageTrack"></div>
+    </div>
+
+    <div class="soft-veil"></div>
+    <canvas id="particlesCanvas"></canvas>
+    <div class="paper-grain"></div>
+
+    <!-- Карточка с поздравлением -->
+    <main class="stage">
+        <section class="player-card" id="playerCard">
+            <button class="collapse-btn" id="collapseBtn" aria-label="Свернуть или развернуть плеер"
+                title="Свернуть плеер">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+
+            <span class="eyebrow">С любовью в альбом</span>
+
+            <div class="header-group">
+                <div class="avatar-wrap">
+                    <div class="voice-aura" id="voiceAura"></div>
+                    <div class="voice-ring" id="voiceRing"></div>
+                    <div class="voice-ring ring-2"></div>
+                    <div class="avatar-frame">
+                        <img class="avatar" src="photos/babushka.webp" alt="Бабушка" />
+                    </div>
+                </div>
+
+                <div>
+                    <h1>Поздравление от бабушки</h1>
+                    <p class="subtitle">С рождением долгожданного чуда</p>
+                </div>
+            </div>
+
+            <div class="bars" id="bars"></div>
+
+            <div class="scrubber-wrap">
+                <div class="scrubber" id="scrubber" role="slider" aria-label="Перемотка записи">
+                    <div class="scrubber-track">
+                        <div class="scrubber-fill" id="scrubberFill"></div>
+                        <div class="scrubber-thumb" id="scrubberThumb"></div>
+                    </div>
+                </div>
+                <div class="time-row">
+                    <span id="curTime">0:00</span>
+                    <span id="durTime">0:00</span>
+                </div>
+            </div>
+
+            <button class="btn-play" id="playBtn">
+                <span id="playIcon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                    </svg>
+                </span>
+                <span id="playText">Послушать поздравление</span>
+            </button>
+        </section>
+    </main>
+
+    <audio id="audio" src="babushka.mp3" preload="metadata" playsinline></audio>
+
+    <script>
+        // =========================================================
+        // 1. ВСЕ 18 ФОТО В РАНДОМНОМ ПОРЯДКЕ И БЕСКОНЕЧНО ПО КРУГУ
+        // =========================================================
+        const TOTAL_PHOTOS = 18; // Все файлы от photos/1.webp до photos/18.webp
+        const allPhotos = Array.from({ length: TOTAL_PHOTOS }, (_, i) => `photos/${i + 1}.webp`);
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        const shuffled = shuffle(allPhotos);
+
+        const collageGroups = [];
+        for (let i = 0; i < shuffled.length; i += 3) {
+            const triple = shuffled.slice(i, i + 3);
+            while (triple.length < 3) {
+                triple.push(shuffled[triple.length % shuffled.length]);
+            }
+            collageGroups.push(triple);
+        }
+
+        const collageTrack = document.getElementById('collageTrack');
+
+        function buildCollageSet() {
+            const set = document.createElement('div');
+            set.className = 'collage-set';
+
+            collageGroups.forEach((triple, idx) => {
+                const cluster = document.createElement('div');
+                cluster.className = `collage-cluster layout-${idx % 3}`;
+
+                triple.forEach((src, photoIdx) => {
+                    const card = document.createElement('div');
+                    // Вешаем бумажный скотч на верхнее (главное) фото в каждой тройке
+                    const isTapeCard = (idx % 3 === 2) ? (photoIdx === 2) : (photoIdx === 1);
+                    card.className = `polaroid p-${photoIdx + 1}${isTapeCard ? ' has-tape' : ''}`;
+                    if (isTapeCard) {
+                        card.style.setProperty('--tape-rot', `${(idx % 2 === 0 ? -4 : 3)}deg`);
+                    }
+
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = '';
+                    img.loading = 'eager';
+                    card.appendChild(img);
+                    cluster.appendChild(card);
+                });
+
+                set.appendChild(cluster);
+            });
+
+            return set;
+        }
+
+        // Дублируем набор 2 раза для бесконечного плавного движения без стыков
+        collageTrack.appendChild(buildCollageSet());
+        collageTrack.appendChild(buildCollageSet());
+        // Скорость подстраивается автоматически под количество коллажей
+        collageTrack.style.setProperty('--drift-duration', `${Math.max(26, collageGroups.length * 9.5)}s`);
+
+        // =========================================================
+        // 2. ЗОЛОТЫЕ ПАРЯЩИЕ ПЫЛИНКИ (атмосфера тёплого света)
+        // =========================================================
+        const canvas = document.getElementById('particlesCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 28; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.2 + 0.8,
+                vy: Math.random() * 0.28 + 0.1,
+                vx: (Math.random() - 0.5) * 0.16,
+                alpha: Math.random() * 0.45 + 0.15,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function drawParticles(t) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const boost = audio.paused ? 1 : 1.7;
+            for (const p of particles) {
+                p.y += p.vy * boost;
+                p.x += p.vx + Math.sin(t * 0.001 + p.phase) * 0.12;
+                if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+
+                const twinkle = 0.65 + 0.35 * Math.sin(t * 0.002 + p.phase);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(214, 165, 118, ${(p.alpha * twinkle).toFixed(3)})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(drawParticles);
+        }
+        requestAnimationFrame(drawParticles);
+
+        // =========================================================
+        // 3. ЭКВАЛАЙЗЕР И ЖИВАЯ АНИМАЦИЯ ПОД ГОЛОС БАБУШКИ
+        // =========================================================
+        const BARS_COUNT = 27;
+        const barsWrap = document.getElementById('bars');
+        const barEls = [];
+        for (let i = 0; i < BARS_COUNT; i++) {
+            const b = document.createElement('div');
+            b.className = 'bar';
+            barsWrap.appendChild(b);
+            barEls.push(b);
+        }
+
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const playText = document.getElementById('playText');
+        const voiceAura = document.getElementById('voiceAura');
+        const voiceRing = document.getElementById('voiceRing');
+        const collapseBtn = document.getElementById('collapseBtn');
+
+        const ICON_PLAY = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>`;
+        const ICON_PAUSE = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>`;
+
+        collapseBtn.addEventListener('click', () => {
+            document.body.classList.toggle('collapsed');
+        });
+
+        let audioCtx, analyser, dataArray;
+        // На локальном file:// Chrome может глушить звук при подключении Web Audio API,
+        // поэтому реальный анализатор включаем на http/https, а локально рисуем мягкую волну.
+        const canUseWebAudio = window.location.protocol !== 'file:';
+
+        function initAudioAnalyser() {
+            if (!canUseWebAudio || audioCtx) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                const source = audioCtx.createMediaElementSource(audio);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 64;
+                analyser.smoothingTimeConstant = 0.82;
+                source.connect(analyser);
+                analyser.connect(audioCtx.destination);
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+            } catch (e) {
+                analyser = null;
+            }
+        }
+
+        function animateVoice(t) {
+            requestAnimationFrame(animateVoice);
+
+            const center = (BARS_COUNT - 1) / 2;
+            let energy = 0;
+
+            if (!audio.paused) {
+                if (analyser && dataArray) {
+                    analyser.getByteFrequencyData(dataArray);
+                    let sum = 0;
+                    for (let i = 0; i < BARS_COUNT; i++) {
+                        // Симметричная волна от центра к краям
+                        const distFromCenter = Math.abs(i - center);
+                        const bin = Math.min(Math.floor(distFromCenter * 1.15) + 1, dataArray.length - 1);
+                        const val = dataArray[bin] || 0;
+                        sum += val;
+                        const envelope = 1 - (distFromCenter / (center + 2)) * 0.45;
+                        const h = Math.max(5, (val / 255) * 34 * envelope);
+                        barEls[i].style.height = `${h.toFixed(1)}px`;
+                    }
+                    energy = (sum / BARS_COUNT) / 255;
+                } else {
+                    // Мягкая симуляция при локальном открытии файла без сервера
+                    const pulse = 0.45 + 0.35 * Math.sin(t * 0.008) * Math.cos(t * 0.0037);
+                    energy = Math.max(0.15, pulse);
+                    for (let i = 0; i < BARS_COUNT; i++) {
+                        const dist = Math.abs(i - center) / center;
+                        const wave = Math.abs(Math.sin(t * 0.007 + i * 0.55));
+                        const h = 5 + (1 - dist * 0.6) * wave * 26;
+                        barEls[i].style.height = `${h.toFixed(1)}px`;
+                    }
+                }
+            } else {
+                // Спокойное дыхание до нажатия Play
+                for (let i = 0; i < BARS_COUNT; i++) {
+                    const dist = Math.abs(i - center) / center;
+                    const idle = 5 + (1 - dist) * (2.5 + 1.5 * Math.sin(t * 0.0025 + i * 0.35));
+                    barEls[i].style.height = `${idle.toFixed(1)}px`;
+                }
+            }
+
+            const auraScale = audio.paused ? 1 : 1.04 + energy * 0.48;
+            const ringScale = audio.paused ? 1 : 1.02 + energy * 0.24;
+            voiceAura.style.transform = `scale(${auraScale.toFixed(3)})`;
+            voiceAura.style.opacity = audio.paused ? '0.35' : Math.min(1, 0.45 + energy * 0.7).toFixed(2);
+            voiceRing.style.transform = `scale(${ringScale.toFixed(3)})`;
+            voiceRing.style.opacity = audio.paused ? '0.3' : Math.min(0.95, 0.4 + energy * 0.65).toFixed(2);
+        }
+        requestAnimationFrame(animateVoice);
+
+        // =========================================================
+        // 4. ИНТЕРАКТИВНАЯ ПЕРЕМОТКА С «ШАРИКОМ» (мышь + тач)
+        // =========================================================
+        const scrubber = document.getElementById('scrubber');
+        const scrubberFill = document.getElementById('scrubberFill');
+        const scrubberThumb = document.getElementById('scrubberThumb');
+        const curTimeEl = document.getElementById('curTime');
+        const durTimeEl = document.getElementById('durTime');
+
+        let isDragging = false;
+
+        const fmt = (s) => {
+            if (!isFinite(s) || s < 0) return '0:00';
+            const m = Math.floor(s / 60);
+            const sec = Math.floor(s % 60).toString().padStart(2, '0');
+            return `${m}:${sec}`;
+        };
+
+        function setVisualProgress(ratio) {
+            const clamped = Math.max(0, Math.min(1, ratio));
+            const pct = `${(clamped * 100).toFixed(2)}%`;
+            scrubberFill.style.width = pct;
+            scrubberThumb.style.left = pct;
+            if (audio.duration && isFinite(audio.duration)) {
+                curTimeEl.textContent = fmt(clamped * audio.duration);
+            }
+        }
+
+        function getRatioFromEvent(e) {
+            const rect = scrubber.getBoundingClientRect();
+            return Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        }
+
+        scrubber.addEventListener('pointerdown', (e) => {
+            if (!audio.duration || !isFinite(audio.duration)) return;
+            isDragging = true;
+            scrubber.classList.add('dragging');
+            scrubber.setPointerCapture(e.pointerId);
+            const ratio = getRatioFromEvent(e);
+            setVisualProgress(ratio);
+            audio.currentTime = ratio * audio.duration;
+        });
+
+        scrubber.addEventListener('pointermove', (e) => {
+            if (!isDragging || !audio.duration) return;
+            const ratio = getRatioFromEvent(e);
+            setVisualProgress(ratio);
+            audio.currentTime = ratio * audio.duration;
+        });
+
+        function endDrag(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            scrubber.classList.remove('dragging');
+            try { scrubber.releasePointerCapture(e.pointerId); } catch (_) { }
+        }
+
+        scrubber.addEventListener('pointerup', endDrag);
+        scrubber.addEventListener('pointercancel', endDrag);
+
+        audio.addEventListener('loadedmetadata', () => {
+            durTimeEl.textContent = fmt(audio.duration);
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (isDragging || !audio.duration) return;
+            setVisualProgress(audio.currentTime / audio.duration);
+        });
+
+        audio.addEventListener('ended', () => {
+            playIcon.innerHTML = ICON_PLAY;
+            playText.textContent = 'Послушать ещё раз';
+        });
+
+        playBtn.addEventListener('click', async () => {
+            initAudioAnalyser();
+            if (audioCtx && audioCtx.state === 'suspended') {
+                await audioCtx.resume();
+            }
+
+            if (audio.paused) {
+                await audio.play();
+                playIcon.innerHTML = ICON_PAUSE;
+                playText.textContent = 'Пауза';
+            } else {
+                audio.pause();
+                playIcon.innerHTML = ICON_PLAY;
+                playText.textContent = 'Продолжить';
+            }
+        });
+    </script>
+</body>
+
+</html>
